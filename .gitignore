@@ -38,19 +38,19 @@ data/processed/*.csv
 data/splits/*.pkl
 data/splits/*.npy
 
-# Model files
-models/*.h5
-models/*.hdf5
-models/*.pkl
-models/*.pt
-models/*.pth
-models/**/*.h5
-models/**/*.pkl
+# Model files - keeping model weights
+# models/*.h5
+# models/*.hdf5
+# models/*.pkl
+# models/*.pt
+# models/*.pth
+# models/**/*.h5
+# models/**/*.pkl
 
-# Results and logs
-results/
+# Results and logs - keeping results
+# results/
 *.log
-logs/
+# logs/
 
 # TensorBoard
 runs/

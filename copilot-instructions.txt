@@ -1,0 +1,179 @@
+# Project: Network Threat Detection using Deep Learning
+
+## Overview
+This project implements a network intrusion detection system using deep learning techniques on the CIC-IDS 2017 dataset.
+
+## Dataset: CIC-IDS 2017
+- **Source**: Canadian Institute for Cybersecurity Intrusion Detection System Dataset 2017
+- **Description**: Realistic network traffic dataset containing both benign and malicious traffic
+- **Location**: `data/raw/MachineLearningCVE/` (8 CSV files)
+- **Total Samples**: 2,830,743 rows
+- **Features**: 79 raw features → 38 after preprocessing
+- **Attack Types**: 15 classes (BENIGN + 14 attack types)
+- **Data Collection Period**: Monday to Friday (July 3-7, 2017)
+- **Format**: CSV files with labeled network flows
+
+### Actual Dataset Statistics (Analyzed November 16, 2025)
+- **BENIGN**: 2,273,097 samples (80.3%)
+- **DoS Hulk**: 231,073 samples (8.2%)
+- **PortScan**: 158,930 samples (5.6%)
+- **DDoS**: 128,027 samples (4.5%)
+- **DoS GoldenEye**: 10,293 samples (0.36%)
+- **FTP-Patator**: 7,938 samples (0.28%)
+- **SSH-Patator**: 5,897 samples (0.21%)
+- **DoS slowloris**: 5,796 samples (0.20%)
+- **DoS Slowhttptest**: 5,499 samples (0.19%)
+- **Bot**: 1,966 samples (0.07%)
+- **Web Attack - Brute Force**: 1,507 samples (0.05%)
+- **Web Attack - XSS**: 652 samples (0.02%)
+- **Infiltration**: 36 samples (0.001%)
+- **Web Attack - Sql Injection**: 21 samples (0.001%)
+- **Heartbleed**: 11 samples (0.0004%) ⚠️ EXTREMELY RARE
+
+### Data Quality Issues (Handled by Preprocessor)
+- **Missing values**: 1,358 total
+- **Infinite values**: 4,376 total
+- **Duplicates**: 256,479 rows (9.06%)
+- **Character encoding**: Special characters in Web Attack labels (fixed)
+- **Class imbalance**: SEVERE - 206,645:1 ratio (BENIGN vs Heartbleed)
+
+## Project Objectives
+1. Implement deep learning models for network threat detection
+2. Classify network traffic as benign or malicious
+3. Identify specific attack types in network traffic
+4. Achieve high accuracy and low false positive rates
+5. Build a scalable real-time threat detection system
+
+## Technology Stack
+- **Language**: Python 3.x
+- **Deep Learning Framework**: TensorFlow/Keras or PyTorch
+- **Data Processing**: Pandas, NumPy
+- **Visualization**: Matplotlib, Seaborn
+- **Model Evaluation**: Scikit-learn
+- **Additional Tools**: Jupyter Notebook for experimentation
+
+## Deep Learning Approaches to Implement
+1. **Deep Neural Networks (DNN)**: Multi-layer feedforward networks
+2. **Convolutional Neural Networks (CNN)**: For pattern recognition in network flows
+3. **Recurrent Neural Networks (RNN/LSTM)**: For sequential traffic analysis
+4. **Autoencoders**: For anomaly detection
+5. **Ensemble Methods**: Combining multiple models
+
+## Project Structure
+```
+UIT/
+├── data/
+│   ├── raw/                    # Original CIC-IDS 2017 CSV files
+│   ├── processed/              # Preprocessed and cleaned data
+│   └── splits/                 # Train/validation/test splits
+├── notebooks/
+│   ├── 01_data_exploration.ipynb
+│   ├── 02_preprocessing.ipynb
+│   ├── 03_model_training.ipynb
+│   └── 04_evaluation.ipynb
+├── src/
+│   ├── data/
+│   │   ├── data_loader.py     # Load CIC-IDS 2017 data
+│   │   ├── preprocessor.py    # Data cleaning and preprocessing
+│   │   └── feature_engineering.py
+│   ├── models/
+│   │   ├── dnn_model.py       # Deep Neural Network implementation
+│   │   ├── cnn_model.py       # CNN implementation
+│   │   ├── lstm_model.py      # LSTM implementation
+│   │   └── autoencoder.py     # Autoencoder for anomaly detection
+│   ├── training/
+│   │   ├── trainer.py         # Training pipeline
+│   │   └── callbacks.py       # Custom callbacks
+│   ├── evaluation/
+│   │   ├── metrics.py         # Custom evaluation metrics
+│   │   └── visualizer.py      # Visualization utilities
+│   └── utils/
+│       ├── config.py          # Configuration management
+│       └── logger.py          # Logging utilities
+├── models/                     # Saved trained models
+├── results/                    # Experiment results and plots
+├── requirements.txt
+├── README.md
+└── copilot-instructions.txt
+```
+
+## Data Preprocessing Steps
+1. Load CIC-IDS 2017 CSV files
+2. Handle missing values and infinite values
+3. Remove duplicate records
+4. Feature selection (remove low-variance and highly correlated features)
+5. Normalize/standardize numerical features
+6. Encode categorical labels
+7. Handle class imbalance (SMOTE, class weights, or undersampling)
+8. Split data into train/validation/test sets (70/15/15)
+
+## Model Development Workflow
+1. **Data Exploration**: Analyze dataset statistics, class distribution, feature correlations
+2. **Preprocessing**: Clean and prepare data for training
+3. **Feature Engineering**: Select relevant features, create new features if needed
+4. **Model Design**: Build deep learning architectures
+5. **Training**: Train models with appropriate hyperparameters
+6. **Validation**: Monitor performance on validation set
+7. **Evaluation**: Test on unseen data
+8. **Optimization**: Hyperparameter tuning, model refinement
+
+## Key Metrics for Evaluation
+- **Accuracy**: Overall classification accuracy
+- **Precision**: Minimize false positives
+- **Recall**: Minimize false negatives (detect all threats)
+- **F1-Score**: Harmonic mean of precision and recall
+- **Confusion Matrix**: Detailed classification breakdown
+- **ROC-AUC**: Model's discriminative ability
+- **Detection Rate**: Percentage of attacks detected
+- **False Alarm Rate**: Percentage of benign traffic misclassified
+
+## Model Training Considerations
+- Use appropriate batch sizes (32, 64, 128)
+- Implement early stopping to prevent overfitting
+- Use learning rate scheduling
+- Apply dropout and regularization techniques
+- Save checkpoints during training
+- Monitor both training and validation metrics
+- Use GPU acceleration when available
+
+## Attack Types in CIC-IDS 2017
+1. **Benign**: Normal network traffic
+2. **Brute Force**: FTP-Patator, SSH-Patator
+3. **DoS/DDoS**: DoS Hulk, DoS GoldenEye, DoS Slowloris, DoS Slowhttptest, DDoS
+4. **Web Attacks**: XSS, SQL Injection, Brute Force (Web)
+5. **Infiltration**: Network infiltration attacks
+6. **Botnet**: Bot traffic (ARES)
+7. **PortScan**: Network reconnaissance
+
+## Expected Deliverables
+1. Trained deep learning models for threat detection
+2. Comprehensive evaluation reports
+3. Visualization of model performance
+4. Comparative analysis of different architectures
+5. Documentation and code comments
+6. Deployment-ready model (optional)
+
+## Future Enhancements
+- Real-time threat detection pipeline
+- Transfer learning from pre-trained models
+- Explainable AI (XAI) for model interpretability
+- Lightweight models for edge deployment
+- Integration with network monitoring tools
+- Multi-dataset validation
+
+## References
+- CIC-IDS 2017 Dataset: https://www.unb.ca/cic/datasets/ids-2017.html
+- Research papers on deep learning for intrusion detection
+- TensorFlow/PyTorch documentation
+- Network security and intrusion detection literature
+
+## Notes for GitHub Copilot
+- Prioritize code quality, readability, and documentation
+- Follow Python best practices (PEP 8)
+- Include error handling and logging
+- Write modular, reusable code
+- Add type hints where appropriate
+- Include docstrings for functions and classes
+- Focus on efficient data processing for large datasets
+- Implement reproducible experiments (set random seeds)
+- Consider memory efficiency when loading large datasets

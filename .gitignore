@@ -1,0 +1,91 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+env/
+ENV/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb_checkpoints/
+
+# Data files
+data/raw/**/*.csv
+data/raw/**/*.pcap
+data/processed/*.pkl
+data/processed/*.npy
+data/processed/*.csv
+data/splits/*.pkl
+data/splits/*.npy
+
+# Model files
+models/*.h5
+models/*.hdf5
+models/*.pkl
+models/*.pt
+models/*.pth
+models/**/*.h5
+models/**/*.pkl
+
+# Results and logs
+results/
+*.log
+logs/
+
+# TensorBoard
+runs/
+tensorboard/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment variables
+.env
+.env.local
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+tmp/
+
+# Large files
+*.zip
+*.tar.gz
+*.rar
+
+# Keep directory structure
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/splits/.gitkeep
+!models/.gitkeep
+!results/.gitkeep
